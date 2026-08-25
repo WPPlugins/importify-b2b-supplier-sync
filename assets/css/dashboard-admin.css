@@ -1,0 +1,12 @@
+/* Dashboard page styles extracted from admin/dashboard.php */
+.importify-dashboard * {
+    box-sizing: border-box;
+}
+.importify-dashboard input:focus,
+.importify-dashboard button:focus {
+    outline: none;
+    ring: 2px solid #a5b4fc;
+}
+.importify-dashboard a:hover {
+    text-decoration: none;
+}

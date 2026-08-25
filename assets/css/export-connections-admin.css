@@ -1,0 +1,64 @@
+/* Export & Connections page styles extracted from admin/export-connections.php */
+.importify-export-connections-page {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.importify-export-connections-page .notice {
+    margin: 20px 0;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.importify-tabs .tab-btn,
+.tab-btn,
+.copy-btn {
+    transition: all 0.2s ease;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.card-tailwind {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-custom {
+    animation: spin 1s linear infinite;
+}
+
+textarea#export-json-preview::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+textarea#export-json-preview::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+textarea#export-json-preview::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+textarea#export-json-preview::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

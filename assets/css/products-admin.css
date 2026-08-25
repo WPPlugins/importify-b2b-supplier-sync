@@ -1,0 +1,483 @@
+/*
+ * Importify B2B Supplier Sync Products page styles
+ * Extracted from admin/products.php to comply with WP enqueue requirements.
+ */
+
+/* Custom spacing and refinement to blend with WP Admin Sidebar */
+    .importify-wrapper { margin-top: 20px; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-btn.active { border-bottom: 3px solid #3b82f6; color: #1d4ed8; }
+    .importify-card { background: #ffffff; border-radius: 12px; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+
+/* Styling for the JS-injected checkbox items to keep them organized */
+    #categories-checkboxes label, 
+    #brands-checkboxes label, 
+    #tags-checkboxes label {
+        display: flex;
+        align-items: center;
+        padding: 6px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        color: #475569;
+        transition: all 0.2s;
+    }
+    #categories-checkboxes label:hover { background-color: #f1f5f9; color: #1e293b; }
+    #categories-checkboxes input[type="checkbox"] { margin-right: 10px; border-radius: 4px; border: 1px solid #cbd5e1; }
+    
+    .animate-fadeIn { animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.importify-products-info {
+    max-width: 900px;
+    margin-bottom: 24px;
+}
+
+.importify-products-info details {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+}
+
+.importify-products-info summary {
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    font-size: 15px;
+}
+
+.importify-products-info summary::-webkit-details-marker {
+    display: none;
+}
+
+.importify-products-info details[open] summary {
+    margin-bottom: 10px;
+}
+
+/* Info Banner for Sync Capability */
+.importify-info-banner {
+    background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+    border-left: 4px solid #0073aa;
+    padding: 12px 16px;
+    margin: 0 0 20px 0;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+}
+
+.importify-info-banner strong {
+    color: #0073aa;
+}
+
+/* Product Status Badge Styles */
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #f0f0f0;
+    color: #666;
+    white-space: nowrap;
+}
+
+.status-badge.synced {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+/* Product Section Headers */
+.product-section-header {
+    background: #f8f9fa !important;
+    border-top: 2px solid #0073aa !important;
+}
+
+.product-section-header:first-child {
+    border-top: none !important;
+}
+
+.product-section-header td {
+    padding: 12px 8px !important;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* Unsynced section header */
+#wc-products-tbody tr.product-section-header:first-of-type td {
+    color: #0073aa;
+    background: linear-gradient(90deg, #f0f7ff 0%, #f8f9fa 100%);
+    border-top: 2px solid #0073aa !important;
+}
+
+/* Synced section header */
+#wc-products-tbody tr.product-section-header:last-of-type td {
+    color: #28a745;
+    background: linear-gradient(90deg, #f0fff4 0%, #f8f9fa 100%);
+    border-top: 2px solid #28a745 !important;
+}
+
+.sync-single-btn {
+    min-width: 90px;
+}
+
+.importify-products-info ul {
+    padding-left: 18px;
+}
+
+.importify-products-info li {
+    margin-bottom: 6px;
+}
+
+/* Pagination Styles */
+.table-pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 12px;
+    background: #f8f9fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+}
+
+.table-pagination-controls label {
+    font-weight: 500;
+    margin: 0;
+}
+
+.products-per-page-select {
+    padding: 6px 8px;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    background-color: #fff;
+    cursor: pointer;
+    min-width: 80px;
+}
+
+.table-pagination-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: #f8f9fa;
+    border: 1px solid #e5e7eb;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.pagination-info {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pagination-buttons .button {
+    padding: 6px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    min-width: 80px;
+}
+
+.pagination-buttons .button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-numbers {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.page-number-btn {
+    padding: 6px 10px;
+    border: 1px solid #d0d0d0;
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.5;
+    transition: all 0.2s ease;
+}
+
+.page-number-btn:hover {
+    background: #f1f1f1;
+    border-color: #999;
+}
+
+.page-number-btn.active {
+    background: #0073aa;
+    color: #fff;
+    border-color: #0073aa;
+    font-weight: 600;
+}
+
+.page-number-separator {
+    color: #999;
+    padding: 0 4px;
+    user-select: none;
+}
+
+/* Categories Tab Styles */
+.categories-filters {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.filter-section {
+    background: #fff;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+}
+
+.filter-section h3 {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #444;
+}
+
+.taxonomy-checkboxes {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.taxonomy-checkboxes label {
+    display: block;
+    margin-bottom: 8px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 13px;
+}
+
+.taxonomy-checkboxes label input[type="checkbox"] {
+    margin-right: 6px;
+    cursor: pointer;
+}
+
+.taxonomy-checkboxes label:hover {
+    color: #0073aa;
+}
+
+.taxonomy-checkboxes .loading-spinner {
+    text-align: center;
+    padding: 20px;
+}
+
+.category-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.category-actions button {
+    min-width: 180px;
+}
+
+.category-status {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Sync Progress Modal Styles */
+#sync-progress-modal .modal-content {
+    max-width: 500px;
+}
+
+.sync-progress-content {
+    padding: 30px;
+}
+
+.sync-progress-content h2 {
+    margin: 0 0 10px 0;
+    color: #1d2327;
+}
+
+.sync-progress-content > p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.sync-progress-bar-container {
+    margin-bottom: 20px;
+}
+
+.sync-progress-bar {
+    height: 24px;
+    background: #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.sync-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0073aa 0%, #005a87 100%);
+    border-radius: 12px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.sync-progress-text {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+}
+
+.sync-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.sync-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.sync-stat.success .stat-icon {
+    color: #2e7d32;
+}
+
+.sync-stat.failed .stat-icon {
+    color: #d32f2f;
+}
+
+.sync-stat .stat-value {
+    font-weight: 600;
+}
+
+.sync-current-product {
+    text-align: center;
+    font-size: 13px;
+    color: #888;
+    min-height: 20px;
+    margin-bottom: 0;
+}
+
+.sync-eta-time {
+    text-align: center;
+    font-size: 12px;
+    color: #1976d2;
+    font-weight: 500;
+    min-height: 18px;
+    margin-bottom: 15px;
+}
+
+.sync-complete-section {
+    text-align: center;
+    padding-top: 10px;
+}
+
+.sync-complete-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2e7d32;
+    margin-bottom: 20px;
+}
+
+.sync-complete-message .complete-icon {
+    font-size: 24px;
+}
+
+.sync-complete-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.sync-errors-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff8e1;
+    border: 1px solid #ffcc00;
+    border-radius: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.sync-errors-section h4 {
+    margin: 0 0 10px 0;
+    color: #d84315;
+}
+
+.sync-errors-section ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.sync-errors-section li {
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #333;
+}
+
+/* Permanent Delete Button Styles */
+.permanent-delete-btn {
+    background-color: #dc3545 !important;
+    color: white !important;
+    border-color: #dc3545 !important;
+    padding: 5px 10px !important;
+    font-size: 13px !important;
+    height: auto !important;
+    line-height: 1.5 !important;
+}
+
+.permanent-delete-btn:hover {
+    background-color: #c82333 !important;
+    border-color: #bd2130 !important;
+}
+
+.permanent-delete-btn:focus {
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.25) !important;
+}
+
+.permanent-delete-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.cta-image {
+    text-align: center;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+}

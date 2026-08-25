@@ -1,0 +1,20 @@
+/* Upgrade page styles extracted from admin/upgrade.php */
+.importify-upgrade-tailwind .wrap {
+    margin: 0;
+    padding: 0;
+}
+.importify-upgrade-tailwind .button {
+    display: inline-block;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+.importify-upgrade-tailwind .button:hover {
+    transform: translateY(-1px);
+}
+.importify-upgrade-tailwind .plan-card {
+    transition: all 0.3s ease;
+}
+.importify-upgrade-tailwind .plan-card:hover {
+    transform: translateY(-4px);
+}
