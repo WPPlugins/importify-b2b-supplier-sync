@@ -62,8 +62,8 @@ $is_configured = Importify_Supplier_Settings::get('api_token') !== '';
                         <label for="api_url" class="block text-sm font-medium text-gray-700 mb-1">
                             <i class="fas fa-link text-gray-400 mr-1"></i> <?php esc_html_e('API URL', 'importify-b2b-supplier-sync'); ?>
                         </label>
-                        <input type="url" id="api_url" name="api_url" 
-                               value="<?php echo esc_attr(Importify_Supplier_Settings::get('api_url', 'http://importify.co.za/api')); ?>" 
+                        <input type="url" id="api_url" name="api_url"
+                               value="https://importify.co.za/api" readonly aria-readonly="true"
                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
                         <p class="mt-1 text-xs text-gray-500"><?php esc_html_e('https://importify.co.za/api', 'importify-b2b-supplier-sync'); ?></p>
                     </div>

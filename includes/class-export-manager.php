@@ -220,7 +220,7 @@ class Importify_Supplier_Export_Manager {
         }
         
         // Call the sync endpoint (no authentication required)
-        $api_url = get_option('importify_supplier_api_url', 'http://importify.co.za/api');
+        $api_url = Importify_Supplier_Settings::get('api_url');
         $url = trailingslashit($api_url) . "v2/public/suppliers/{$supplier_id}/sync-token/";
         
         error_log("DEBUG ajax_sync_token: Calling endpoint: $url");

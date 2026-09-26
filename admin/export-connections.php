@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 
 $supplier_id = Importify_Supplier_Settings::get('supplier_id');
-$api_url = Importify_Supplier_Settings::get('api_url', 'http://importify.co.za/api');
+$api_url = Importify_Supplier_Settings::get('api_url', 'https://importify.co.za/api');
 ?>
 
 <div class="wrap importify-export-connections-page">

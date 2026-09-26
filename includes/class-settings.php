@@ -103,6 +103,10 @@ class Importify_Supplier_Settings {
      * Get setting
      */
     public static function get($key, $default = '') {
+        if ($key === 'api_url') {
+            return 'https://importify.co.za/api';
+        }
+
         return get_option('importify_supplier_' . $key, $default);
     }
     
@@ -130,13 +134,10 @@ class Importify_Supplier_Settings {
             wp_send_json_error('Permission denied');
         }
         
-        $fields = array('api_url', 'api_token', 'supplier_api_endpoint', 'business_name', 'username', 'email', 'supplier_id', 'account_type', 'is_premium', 'currency', 'currency_symbol');
+        $fields = array('api_token', 'supplier_api_endpoint', 'business_name', 'username', 'email', 'supplier_id', 'account_type', 'is_premium', 'currency', 'currency_symbol');
         foreach ($fields as $key) {
             if (isset($_POST[$key])) {
                 $value = sanitize_text_field($_POST[$key]);
-                if ($key === 'api_url') {
-                    $value = esc_url_raw($value);
-                }
                 self::update($key, $value);
             }
         }
@@ -177,7 +178,7 @@ class Importify_Supplier_Settings {
             wp_send_json_error('Supplier ID is required');
         }
         
-        $api_url = self::get('api_url', 'http://importify.co.za/api');
+        $api_url = self::get('api_url');
         
         // Call the sync-token endpoint
         $response = wp_remote_get(

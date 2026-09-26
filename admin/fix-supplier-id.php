@@ -20,7 +20,7 @@ add_action('admin_menu', function() {
             $error = '';
             if (isset($_POST['fix_supplier_id'])) {
                 $supplier_id = get_option('importify_supplier_id');
-                $api_url = get_option('importify_supplier_api_url', 'http://importify.co.za/api');
+                $api_url = Importify_Supplier_Settings::get('api_url');
                 $api_token = get_option('importify_supplier_api_token', '');
                 if ($supplier_id && $api_token) {
                     // Only fix if supplier_id is numeric

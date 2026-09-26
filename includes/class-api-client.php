@@ -15,7 +15,7 @@ class Importify_Supplier_API_Client {
     // This ensures we always get the latest synced tokens
     
     public function __construct() {
-        $this->api_url = get_option('importify_supplier_api_url', 'http://importify.co.za/api');
+        $this->api_url = Importify_Supplier_Settings::get('api_url');
     }
     
     /**
@@ -498,7 +498,7 @@ class Importify_Supplier_API_Client {
      * @return array Result with success status and account data
      */
     public static function validate_account_token($token) {
-        $api_url = get_option('importify_supplier_api_url', 'http://importify.co.za/api');
+        $api_url = Importify_Supplier_Settings::get('api_url');
         
         $response = wp_remote_post(
             trailingslashit($api_url) . 'auth/validate-account-token/',

@@ -12,7 +12,7 @@ jQuery(document).ready(function($) {
         const supplierId = importifySupplier.supplierId || '';
         const accountApiToken = importifySupplier.apiToken || '';
         const selectedCurrency = $('#supplier_currency').val();
-        const apiUrl = importifySupplier.apiUrl || 'http://importify.co.za/api';
+        const apiUrl = importifySupplier.apiUrl || 'https://importify.co.za/api';
 
         const currencySymbols = {
             'AFN': '؋','ALL': 'L','DZD': 'دج','EUR': '€','AOA': 'Kz','XCD': '$','ARS': '$','AMD': '֏','AWG': 'ƒ','AUD': 'A$','AZN': '₼','BSD': '$','BHD': '.د.ب','BDT': '৳','BBD': '$','BYN': 'Br','BZD': '$','XOF': 'CFA','BTN': 'Nu.','BOB': 'Bs.','BAM': 'KM','BWP': 'P','BRL': 'R$','BND': '$','BGN': 'лв','BIF': 'FBu','KHR': '៛','XAF': 'FCFA','CAD': 'C$','CVE': '$','CLP': '$','CNY': '¥','COP': '$','KMF': 'CF','CDF': 'FC','CRC': '₡','HRK': 'kn','CUP': '$','CZK': 'Kč','DKK': 'kr','DJF': 'Fdj','DOP': '$','EGP': 'E£','SVC': '$','ERN': 'Nfk','SZL': 'L','ETB': 'Br','FJD': '$','GMD': 'D','GEL': '₾','GHS': '₵','GTQ': 'Q','GNF': 'FG','GYD': '$','HTG': 'G','HNL': 'L','HKD': 'HK$','HUF': 'Ft','ISK': 'kr','INR': '₹','IDR': 'Rp','IRR': '﷼','IQD': 'ع.د','ILS': '₪','JMD': '$','JPY': '¥','JOD': 'د.ا','KZT': '₸','KES': 'KSh','KPW': '₩','KRW': '₩','KWD': 'د.ك','KGS': 'с','LAK': '₭','LBP': 'ل.ل','LSL': 'L','LRD': '$','LYD': 'ل.د','CHF': 'Fr','MGA': 'Ar','MWK': 'MK','MYR': 'RM','MVR': 'Rf','MRU': 'UM','MUR': '₨','MXN': 'Mex$','MDL': 'L','MNT': '₮','MAD': 'د.م.','MZN': 'MT','MMK': 'K','NAD': '$','NPR': 'रु','NZD': 'NZ$','NIO': 'C$','NGN': '₦','MKD': 'ден','NOK': 'kr','OMR': 'ر.ع.','PKR': '₨','PAB': 'B/.','PGK': 'K','PYG': '₲','PEN': 'S/','PHP': '₱','PLN': 'zł','QAR': 'ر.ق','RON': 'lei','RUB': '₽','RWF': 'FRw','WST': 'T','STN': 'Db','SAR': '﷼','RSD': 'дин.','SCR': '₨','SLL': 'Le','SGD': 'S$','SBD': '$','SOS': 'Sh','ZAR': 'R','SSP': '£','LKR': 'Rs','SDG': 'ج.س.','SRD': '$','SEK': 'kr','SYP': '£S','TWD': 'NT$','TJS': 'ЅМ','TZS': 'TSh','THB': '฿','TOP': 'T$','TTD': '$','TND': 'د.ت','TRY': '₺','TMT': 'm','UGX': 'USh','UAH': '₴','AED': 'د.إ','GBP': '£','USD': '$','UYU': '$','UZS': 'сўм','VUV': 'VT','VES': 'Bs.','VND': '₫','YER': '﷼','ZMW': 'ZK','ZWL': '$'
@@ -91,7 +91,7 @@ jQuery(document).ready(function($) {
     });
 
     $('#connect-btn').on('click', function() {
-        var apiUrl = $('#api_url').val();
+        var apiUrl = 'https://importify.co.za/api';
         var apiToken = $('#api_token').val();
 
         if (!apiUrl || !apiToken) {
@@ -123,7 +123,6 @@ jQuery(document).ready(function($) {
                     $.post(importifySupplier.ajaxUrl, {
                         action: 'importify_save_settings',
                         nonce: importifySupplier.nonce,
-                        api_url: apiUrl,
                         api_token: apiToken,
                         username: data.username || '',
                         email: data.email || '',

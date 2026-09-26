@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Importify B2B Supplier Sync
  * Description: Sync and export unlimited products directly to B2B Merchants on WooCommerce and Shopify in real-time.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Author: Importify
  * Author URI: https://importify.co.za
  * License: GPL v2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('IMPORTIFY_SUPPLIER_VERSION', '2.0.0');
+define('IMPORTIFY_SUPPLIER_VERSION', '2.0.1');
 define('IMPORTIFY_SUPPLIER_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('IMPORTIFY_SUPPLIER_PLUGIN_URL', plugin_dir_url(__FILE__));
 
@@ -282,9 +282,9 @@ class Importify_Supplier {
         wp_localize_script('importify-supplier-admin', 'importifySupplier', array(
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('importify_supplier_nonce'),
-            'apiUrl' => Importify_Supplier_Settings::get('api_url', 'http://importify.co.za/api'),
-            'djangoBaseUrl' => preg_replace('#/api/?$#', '', Importify_Supplier_Settings::get('api_url', 'http://importify.co.za/api')),
-            'restApiUrl' => rtrim(Importify_Supplier_Settings::get('api_url', 'http://importify.co.za/api'), '/') . '/v2/public/',
+            'apiUrl' => Importify_Supplier_Settings::get('api_url', 'https://importify.co.za/api'),
+            'djangoBaseUrl' => preg_replace('#/api/?$#', '', Importify_Supplier_Settings::get('api_url', 'https://importify.co.za/api')),
+            'restApiUrl' => rtrim(Importify_Supplier_Settings::get('api_url', 'https://importify.co.za/api'), '/') . '/v2/public/',
             'apiToken' => $account_api_token,
             'supplierId' => $supplier_id,
             'supplierApiEndpoint' => $supplier_api_endpoint,
@@ -522,7 +522,7 @@ class Importify_Supplier {
             
             // Get the stored API token
             $api_token = Importify_Supplier_Settings::get('api_token');
-            $api_url = Importify_Supplier_Settings::get('api_url', 'http://importify.co.za/api');
+            $api_url = Importify_Supplier_Settings::get('api_url', 'https://importify.co.za/api');
             
             if (!$api_token) {
                 wp_send_json_error('API token not configured');
