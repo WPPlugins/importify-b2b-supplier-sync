@@ -136,7 +136,18 @@ if (!empty($account_api_token)) {
                 <i class="fas fa-link text-orange-400 text-xl"></i>
                 <div class="flex-1">
                     <p class="font-semibold text-orange-800"><?php esc_html_e('API Configuration Not Complete', 'importify-b2b-supplier-sync'); ?></p>
-                    <p class="text-orange-700 text-sm"><?php esc_html_e('Your Supplier API Token or API Endpoint is missing. This may cause issues when sharing products with merchants.', 'importify-b2b-supplier-sync'); ?></p>
+                    <p class="text-orange-700 text-sm">
+                        <?php if (empty($supplier_api_token)) : ?>
+                            <?php esc_html_e('The supplier API token is separate from your account API key and is missing.', 'importify-b2b-supplier-sync'); ?>
+                        <?php else : ?>
+                            <?php esc_html_e('The supplier API endpoint is missing.', 'importify-b2b-supplier-sync'); ?>
+                        <?php endif; ?>
+                        <?php if (!empty($account_error)) : ?>
+                            <?php echo ' ' . esc_html($account_error); ?>
+                        <?php else : ?>
+                            <?php esc_html_e('Use Sync API Token in Settings to refresh supplier credentials.', 'importify-b2b-supplier-sync'); ?>
+                        <?php endif; ?>
+                    </p>
                 </div>
                 <a href="<?php echo esc_url(admin_url('admin.php?page=importify-settings')); ?>" class="inline-flex items-center px-3 py-1.5 bg-orange-600 hover:bg-orange-700 text-white rounded-lg text-sm transition">
                     <i class="fas fa-arrow-right mr-1"></i> <?php esc_html_e('Fix Settings', 'importify-b2b-supplier-sync'); ?>

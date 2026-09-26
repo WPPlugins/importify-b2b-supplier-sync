@@ -190,7 +190,8 @@ class Importify_Supplier_Settings {
             wp_send_json_error('Failed to sync token: ' . $response->get_error_message());
         }
         
-        $body = json_decode(wp_remote_retrieve_body($response), true);
+        $response_body = wp_remote_retrieve_body($response);
+        $body = json_decode($response_body, true);
         $status_code = wp_remote_retrieve_response_code($response);
         
         if ($status_code === 200 && isset($body['api_token'])) {
@@ -208,7 +209,24 @@ class Importify_Supplier_Settings {
             
             wp_send_json_success('Token synced successfully');
         } else {
-            wp_send_json_error('Failed to sync token: ' . ($body['error'] ?? 'Unknown error'));
+            $error = is_array($body)
+                ? ($body['error'] ?? $body['detail'] ?? $body['message'] ?? '')
+                : '';
+            if ($error === '') {
+                $error = sprintf(__('Importify API returned HTTP %d.', 'importify-b2b-supplier-sync'), $status_code);
+            }
+
+            if (!empty($body['expired'])) {
+                $upgrade_url = !empty($body['upgrade_url'])
+                    ? esc_url_raw(trailingslashit(home_url()) . ltrim($body['upgrade_url'], '/'))
+                    : 'https://importify.co.za/pricing/';
+                $error .= ' ' . sprintf(
+                    __('Upgrade your Importify plan to sync supplier tokens: %s', 'importify-b2b-supplier-sync'),
+                    $upgrade_url
+                );
+            }
+
+            wp_send_json_error($error);
         }
     }
     

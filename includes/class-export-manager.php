@@ -27,7 +27,6 @@ class Importify_Supplier_Export_Manager {
         add_action('wp_ajax_importify_get_public_url', array($this, 'ajax_get_public_url'));
         add_action('wp_ajax_importify_get_stats', array($this, 'ajax_get_stats'));
         add_action('wp_ajax_importify_get_connections', array($this, 'ajax_get_connections'));
-        add_action('wp_ajax_importify_sync_token', array($this, 'ajax_sync_token'));
     }
     
     /**
