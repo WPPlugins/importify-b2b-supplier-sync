@@ -347,15 +347,22 @@ class Importify_Supplier_API_Client {
         
         // Check if response is gzipped and decompress if needed
         $response_headers = wp_remote_retrieve_headers($response);
-        if (!empty($response_headers['content-encoding']) && strpos($response_headers['content-encoding'], 'gzip') !== false) {
-            // Handle gzipped content
+        $content_encoding = isset($response_headers['content-encoding'])
+            ? strtolower((string) $response_headers['content-encoding'])
+            : '';
+        $is_gzip_encoded = strpos($content_encoding, 'gzip') !== false;
+        $has_gzip_signature = substr($body, 0, 2) === "\x1f\x8b";
+
+        // WordPress may already decompress the body while retaining the response header.
+        if ($is_gzip_encoded && $has_gzip_signature) {
             if (function_exists('gzdecode')) {
-                $body = gzdecode($body);
+                $decoded_body = @gzdecode($body);
             } else {
-                // Fallback: try to detect and handle gzip magic number
-                if (substr($body, 0, 2) === "\x1f\x8b") {
-                    $body = gzinflate(substr($body, 10, -8));
-                }
+                $decoded_body = @gzinflate(substr($body, 10, -8));
+            }
+
+            if ($decoded_body !== false) {
+                $body = $decoded_body;
             }
         }
         
