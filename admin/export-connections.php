@@ -217,7 +217,7 @@ $api_url = Importify_Supplier_Settings::get('api_url', 'https://importify.co.za/
 
                         <!-- Enable Marketplace Image CTA -->
 <a href="<?php echo esc_url(admin_url('admin.php?page=importify-marketplace')); ?>">
-    <img src="<?php echo esc_url(IMPORTIFY_SUPPLIER_PLUGIN_URL . 'assets/images/export-page-supplier-marketplace-cta.png'); ?>" 
+    <img src="<?php echo esc_url(IMPORTIFY_SUPPLIER_PLUGIN_URL . 'assets/images/20260526_092428_export-page-supplier-marketplace-cta.png'); ?>"
          alt="Enable Marketplace" 
          title="Enable Marketplace" 
          class="w-full rounded-lg border border-gray-200 mt-4">
