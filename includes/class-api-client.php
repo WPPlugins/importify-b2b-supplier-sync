@@ -531,10 +531,21 @@ class Importify_Supplier_API_Client {
                 'data' => $data,
             );
         } else {
+            $error = is_array($data)
+                ? ($data['error'] ?? $data['detail'] ?? $data['message'] ?? '')
+                : '';
+            if ($error === '') {
+                $response_excerpt = sanitize_text_field(wp_strip_all_tags($body));
+                $error = $response_excerpt !== ''
+                    ? sprintf('Importify API returned HTTP %d: %s', $status_code, substr($response_excerpt, 0, 400))
+                    : sprintf('Importify API returned HTTP %d with an empty or unrecognized response.', $status_code);
+            }
+
             return array(
                 'success' => false,
-                'error' => $data['error'] ?? 'Invalid Account API Token - Your free trial has expired. Please upgrade to a paid plan to continue using Importify.',
-                'expired' => $data['expired'] ?? false,
+                'error' => $error,
+                'expired' => is_array($data) ? ($data['expired'] ?? false) : false,
+                'status_code' => $status_code,
             );
         }
     }

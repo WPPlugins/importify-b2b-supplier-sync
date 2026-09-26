@@ -213,7 +213,17 @@ class Importify_Supplier_Settings {
                 ? ($body['error'] ?? $body['detail'] ?? $body['message'] ?? '')
                 : '';
             if ($error === '') {
-                $error = sprintf(__('Importify API returned HTTP %d.', 'importify-b2b-supplier-sync'), $status_code);
+                $response_excerpt = sanitize_text_field(wp_strip_all_tags($response_body));
+                $error = $response_excerpt !== ''
+                    ? sprintf(
+                        __('Importify API returned HTTP %1$d: %2$s', 'importify-b2b-supplier-sync'),
+                        $status_code,
+                        substr($response_excerpt, 0, 400)
+                    )
+                    : sprintf(
+                        __('Importify API returned HTTP %d with an empty or unrecognized response.', 'importify-b2b-supplier-sync'),
+                        $status_code
+                    );
             }
 
             if (!empty($body['expired'])) {
