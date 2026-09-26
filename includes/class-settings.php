@@ -217,9 +217,7 @@ class Importify_Supplier_Settings {
             }
 
             if (!empty($body['expired'])) {
-                $upgrade_url = !empty($body['upgrade_url'])
-                    ? esc_url_raw(trailingslashit(home_url()) . ltrim($body['upgrade_url'], '/'))
-                    : 'https://importify.co.za/pricing/';
+                $upgrade_url = 'https://importify.co.za/pricing/';
                 $error .= ' ' . sprintf(
                     __('Upgrade your Importify plan to sync supplier tokens: %s', 'importify-b2b-supplier-sync'),
                     $upgrade_url
