@@ -835,8 +835,10 @@ class Importify_Supplier_Product_Selector {
             $sku = $product->get_sku() ?: 'product-' . $product->get_id();
             
             // Upload main product images to S3 via Importify Server
-            $s3_image_result = $this->upload_images_to_s3($supplier_id, $sku, $image_urls);
-            
+            // force_update = true: ALWAYS re-upload on sync so product images on S3
+            // (content.importify.co.za/productimages/<supplier_id>/<sku>/) are fresh
+            $s3_image_result = $this->upload_images_to_s3($supplier_id, $sku, $image_urls, true);
+
             // Use S3 URLs if upload was successful, otherwise fallback to original URLs
             $final_image_urls = $image_urls;
             $s3_images_detailed = array();
@@ -850,11 +852,11 @@ class Importify_Supplier_Product_Selector {
             } else {
                 error_log("sync_to_importify: Using original image URLs for SKU {$sku}");
             }
-            
+
             // Get variants and upload their images to S3
             $variants = $this->get_product_variants($product);
             $variants_with_s3 = $this->upload_variant_images_to_s3($supplier_id, $sku, $variants);
-            
+
             // Get all missing WooCommerce fields
             $tax_status = $this->get_product_tax_status($product);
             $tax_class = $this->get_product_tax_class($product);
@@ -868,11 +870,11 @@ class Importify_Supplier_Product_Selector {
             $purchase_note = $this->get_product_purchase_note($product);
             $related = $this->get_product_related($product);
             $variants_enhanced = $this->get_product_variants_enhanced($product);
-            
+
             // Get weight unit from WooCommerce settings
             $weight_unit = get_option('woocommerce_weight_unit') ?: 'kg';
             $dimensions_unit = get_option('woocommerce_dimension_unit') ?: 'cm';
-            
+
             // Prepare product data
             $product_data = array(
                 'id' => (string)$product->get_id(),  // FIXED: Use actual product ID, not SKU
@@ -911,7 +913,7 @@ class Importify_Supplier_Product_Selector {
                         'description' => $product->get_description(),
                         'short_description' => $product->get_short_description(),
                         'currency_symbol' => get_woocommerce_currency_symbol(),
-                        
+
                         // Pricing fields (CRITICAL FIX)
                         'regular_price' => floatval($product->get_regular_price()),
                         'sale_price' => $sale_price_data['price'],
@@ -919,7 +921,7 @@ class Importify_Supplier_Product_Selector {
                         'sale_price_dates_to' => $sale_price_data['date_to'],
                         'is_on_sale' => $sale_price_data['is_on_sale'],
                         'cost' => floatval(get_post_meta($product->get_id(), '_wc_cost', true) ?: 0),  // Safe cost retrieval
-                        
+
                         // Weight & Dimensions with units
                         'weight' => $product->get_weight() ?: '',
                         'weight_unit' => $weight_unit,
@@ -929,34 +931,34 @@ class Importify_Supplier_Product_Selector {
                             'height' => $product->get_height() ?: '',
                             'unit' => $dimensions_unit
                         ),
-                        
+
                         // Tax & Shipping
                         'tax_status' => $tax_status,
                         'tax_class' => $tax_class,
                         'shipping_class' => $shipping_class,
-                        
+
                         // Visibility & Display
                         'catalog_visibility' => $catalog_visibility,
                         'featured' => $is_featured,
                         'menu_order' => $menu_order,
                         'reviews_allowed' => $reviews_allowed,
                         'purchase_note' => $purchase_note,
-                        
+
                         // Product Type
                         'product_type' => $product->get_type(),
                         'virtual' => $virtual_downloadable['virtual'],
                         'downloadable' => $virtual_downloadable['downloadable'],
-                        
+
                         // Stock Management
                         'manage_stock' => $product->managing_stock(),
                         'stock_status' => $product->get_stock_status(),
                         'low_stock_amount' => $product->get_low_stock_amount(),
                         'backorders' => $product->get_backorders(),
-                        
+
                         // Related products
                         'upsell_ids' => $related['upsell_ids'],
                         'cross_sell_ids' => $related['cross_sell_ids'],
-                        
+
                         'brand' => $this->get_product_brand($product),
 
                         // Stock Management
@@ -972,7 +974,7 @@ class Importify_Supplier_Product_Selector {
                             'backorders' => $product->get_backorders(),
                             'low_stock_amount' => $product->get_low_stock_amount(),
                         ),
-                        
+
                         // Use enhanced variants with all fields
                         'variants' => !empty($variants_enhanced) ? $variants_enhanced : $variants_with_s3,
                         'categories_detailed' => $categories_detailed,  // Also include in product_data
@@ -982,14 +984,14 @@ class Importify_Supplier_Product_Selector {
                 ),
                 'shopify' => $this->format_product_for_shopify_with_s3_variants($product, $final_image_urls, !empty($variants_enhanced) ? $variants_enhanced : $variants_with_s3)
             );
-            
+
             error_log("sync_to_importify: Product data prepared, SKU = {$product_data['sku']}");
             error_log("sync_to_importify: Categories detailed = " . json_encode($categories_detailed));
             error_log("sync_to_importify: Tags detailed = " . json_encode($tags_detailed));
-            
+
             // Check if already synced
             $importify_product_id = get_post_meta($product_id, '_importify_product_id', true);
-            
+
             if ($importify_product_id) {
                 // Update existing
                 error_log("sync_to_importify: Updating existing product {$importify_product_id}");
@@ -998,15 +1000,15 @@ class Importify_Supplier_Product_Selector {
                 // Create new
                 error_log("sync_to_importify: Creating new product for supplier {$supplier_id}");
                 $result = $this->api_client->add_product($supplier_id, $product_data);
-                
+
                 if ($result['success'] && isset($result['data']['id'])) {
                     error_log("sync_to_importify: Product created with ID {$result['data']['id']}");
                     update_post_meta($product_id, '_importify_product_id', $result['data']['id']);
                 }
             }
-            
+
             error_log("sync_to_importify: API result = " . json_encode($result));
-            
+
             if ($result['success']) {
                 // Store sync status per-supplier so switching accounts shows products as unsynced
                 $synced_meta_key = '_importify_synced_' . $supplier_id;
@@ -1019,7 +1021,7 @@ class Importify_Supplier_Product_Selector {
                 if (!empty($s3_images_detailed)) {
                     update_post_meta($product_id, '_importify_s3_images', $s3_images_detailed);
                 }
-                
+
                 // Register SKU as synced on the backend (skip in batch mode - done at end)
                 if (!$skip_sku_registration) {
                     try {
@@ -1031,29 +1033,30 @@ class Importify_Supplier_Product_Selector {
                     }
                 }
             }
-            
+
             return $result;
         } catch (Exception $e) {
             error_log("EXCEPTION in sync_to_importify: " . $e->getMessage() . "\n" . $e->getTraceAsString());
             return array('success' => false, 'error' => 'Exception: ' . $e->getMessage());
         }
     }
-    
+
     /**
      * Upload product images to S3 via Importify Server
-     * 
+     *
      * @param string $supplier_id Supplier UUID
      * @param string $sku Product SKU
      * @param array $image_urls Array of image URLs
+     * @param bool $force_update Whether to always re-upload to S3 (default true on sync)
      * @return array Result with success status and uploaded image URLs
      */
-    private function upload_images_to_s3($supplier_id, $sku, $image_urls) {
+    private function upload_images_to_s3($supplier_id, $sku, $image_urls, $force_update = true) {
         if (empty($image_urls)) {
             return array('success' => true, 'data' => array('images' => array()));
         }
-        
+
         try {
-            $result = $this->api_client->upload_product_images($supplier_id, $sku, $image_urls);
+            $result = $this->api_client->upload_product_images($supplier_id, $sku, $image_urls, $force_update);
             return $result;
         } catch (Exception $e) {
             error_log("upload_images_to_s3: Exception - " . $e->getMessage());
@@ -1137,11 +1140,12 @@ class Importify_Supplier_Product_Selector {
             $variant_sku = !empty($variant['sku']) ? $variant['sku'] : $parent_sku . '-var-' . $variant['id'];
             
             try {
-                // Upload variant image to S3
+                // Upload variant image to S3 (force_update = true: always refresh on sync)
                 $result = $this->api_client->upload_product_images(
                     $supplier_id,
                     $variant_sku,
-                    array($variant['image'])  // Single image for variant
+                    array($variant['image']),  // Single image for variant
+                    true
                 );
                 
                 if ($result['success'] && !empty($result['data']['images'])) {

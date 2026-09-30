@@ -60,7 +60,7 @@ $merchant_api_token = Importify_Supplier_Settings::get('merchant_api_token', '')
                 <div class="lg:w-2/5 p-4 bg-slate-50 flex justify-center">
                     <img src="<?php echo esc_url(IMPORTIFY_SUPPLIER_PLUGIN_URL . 'assets/images/Importify-Product-Distribution-WP-AllBlue.png'); ?>"
                          class="max-w-full h-auto rounded-lg shadow-lg hover:scale-105 transition-transform duration-300" 
-                         alt="Distribution">
+                         alt="Enable Product Distribution">
                 </div>
             </div>
         </div>

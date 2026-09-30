@@ -390,8 +390,11 @@ if (!empty($account_api_token)) {
             <div class="flex flex-col lg:flex-row items-stretch">
                 <!-- Left side: Premium features -->
                 <div class="flex-1 p-8 lg:p-10 text-white flex flex-col justify-center">
-                    <h2 class="text-3xl lg:text-4xl font-bold mb-3 tracking-tight">
-                        <?php esc_html_e('Unlock Premium Features', 'importify-b2b-supplier-sync'); ?>
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-3 tracking-tight text-white">
+                        <?php esc_html_e('Unlock', 'importify-b2b-supplier-sync'); ?>
+                        <span class="bg-gradient-to-r from-amber-300 to-yellow-400 bg-clip-text text-transparent">
+                            <?php esc_html_e('Premium Features', 'importify-b2b-supplier-sync'); ?>
+                        </span>
                     </h2>
                     <p class="text-indigo-100 text-lg mb-6 max-w-lg">
                         <?php esc_html_e('Upgrade to Importify Premium today and scale beyond limits.', 'importify-b2b-supplier-sync'); ?>
@@ -408,25 +411,31 @@ if (!empty($account_api_token)) {
                             <span class="flex-shrink-0 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center mt-0.5">
                                 <i class="fas fa-check text-xs text-white"></i>
                             </span>
-                            <span class="text-indigo-50"><?php esc_html_e('Export products to Shopify and WooCommerce merchants', 'importify-b2b-supplier-sync'); ?></span>
+                            <span class="text-indigo-50"><?php esc_html_e('Seamless export to Shopify and WooCommerce stores', 'importify-b2b-supplier-sync'); ?></span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center mt-0.5">
                                 <i class="fas fa-check text-xs text-white"></i>
                             </span>
-                            <span class="text-indigo-50"><?php esc_html_e('Automated product updates with merchants', 'importify-b2b-supplier-sync'); ?></span>
+                            <span class="text-indigo-50"><?php esc_html_e('Real-time product updates synced with merchants', 'importify-b2b-supplier-sync'); ?></span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center mt-0.5">
                                 <i class="fas fa-check text-xs text-white"></i>
                             </span>
-                            <span class="text-indigo-50"><?php esc_html_e('Export products to B2B Merchants and the Marketplace', 'importify-b2b-supplier-sync'); ?></span>
+                            <span class="text-indigo-50"><?php esc_html_e('Automated stock inventory & price synchronization', 'importify-b2b-supplier-sync'); ?></span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="flex-shrink-0 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center mt-0.5">
                                 <i class="fas fa-check text-xs text-white"></i>
                             </span>
-                            <span class="text-indigo-50"><?php esc_html_e('Fixed pricing regardless of products exported and managed', 'importify-b2b-supplier-sync'); ?></span>
+                            <span class="text-indigo-50"><?php esc_html_e('Export directly to B2B merchants and the Marketplace', 'importify-b2b-supplier-sync'); ?></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center mt-0.5">
+                                <i class="fas fa-check text-xs text-white"></i>
+                            </span>
+                            <span class="text-indigo-50"><?php esc_html_e('Flat-rate pricing with no hidden fees or volume limits', 'importify-b2b-supplier-sync'); ?></span>
                         </li>
                     </ul>
                     <!-- Premium Feature List ends above -->

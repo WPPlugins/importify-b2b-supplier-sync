@@ -183,7 +183,7 @@ class Importify_Supplier_Settings {
         // Call the sync-token endpoint
         $response = wp_remote_get(
             trailingslashit($api_url) . "v2/public/suppliers/{$supplier_id}/sync-token/",
-            array('timeout' => 10)
+            array('timeout' => 30)
         );
         
         if (is_wp_error($response)) {
