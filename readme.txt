@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 5.0
 WC tested up to: 8.0
-Stable tag: 2.0.9
+Stable tag: 2.0.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,12 @@ Yes! Importify allows you to export your WooCommerce products directly to your m
 By sending an email to help@importify.co.za, or log a customer support ticket - you can also contact us directly on WordPress.
 
 == Changelog ==
+
+= 2.0.11 =
+* Corrected stable tag.
+
+= 2.0.10 =
+* Fixed Premium CTA in dashboard.
 
 = 2.0.9 =
 * Refined the dashboard premium CTA.

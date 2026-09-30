@@ -392,7 +392,7 @@ if (!empty($account_api_token)) {
                 <div class="flex-1 p-8 lg:p-10 text-white flex flex-col justify-center">
                     <h2 class="text-3xl lg:text-4xl font-bold mb-3 tracking-tight text-white">
                         <?php esc_html_e('Unlock', 'importify-b2b-supplier-sync'); ?>
-                        <span class="bg-gradient-to-r from-amber-300 to-yellow-400 bg-clip-text text-transparent">
+                        <span class="inline-block bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 bg-clip-text text-transparent drop-shadow-sm">
                             <?php esc_html_e('Premium Features', 'importify-b2b-supplier-sync'); ?>
                         </span>
                     </h2>
@@ -454,13 +454,13 @@ if (!empty($account_api_token)) {
                 <!-- Premium Features Left Side ends above -->
 
                 <!-- Right side: Full-width image -->
-                <div class="lg:w-1/2 relative min-h-[280px] lg:min-h-full">
+                <div class="w-full lg:w-1/2 relative min-h-[300px]">
                     <img src="<?php echo esc_url(IMPORTIFY_SUPPLIER_PLUGIN_URL . 'assets/images/ImportifyPremiumCTA.jpg'); ?>"
                     alt="<?php esc_attr_e('Upgrade to Premium', 'importify-b2b-supplier-sync'); ?>" 
-                    class="absolute inset-0 w-full h-full object-cover"
+                    class="w-full h-full object-cover rounded-b-2xl lg:rounded-b-none lg:rounded-r-2xl"
                     >
                     <!-- Subtle overlay for better text readability if image has light areas -->
-                    <div class="absolute inset-0 bg-gradient-to-r from-indigo-900/20 to-transparent lg:from-indigo-900/40 lg:to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-indigo-950/40 via-transparent to-transparent pointer-events-none"></div>
                 </div>
                 <!-- Right side: Full-width image ends above -->
             </div>
