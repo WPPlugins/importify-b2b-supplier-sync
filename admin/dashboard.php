@@ -143,7 +143,7 @@ if (!empty($account_api_token)) {
         <div class="bg-green-50 border-l-4 border-green-400 rounded-lg p-5 mb-8 shadow-sm">
             <div class="flex items-center">
                 <i class="fas fa-check-circle text-green-400 text-xl mr-3"></i>
-                <p class="text-green-800 font-medium"><?php esc_html_e('✓ API Tokens synced successfully from Importify.', 'importify-b2b-supplier-sync'); ?></p>
+                <p class="text-green-800 font-medium"><?php esc_html_e('✓ Your WooCommerce store is connected to Importify', 'importify-b2b-supplier-sync'); ?></p>
             </div>
         </div>
         <?php endif; ?>
@@ -386,21 +386,74 @@ if (!empty($account_api_token)) {
 
         <!-- Upgrade to Premium Image CTA, shown to non premium users -->
         <?php if ($account_info && !($account_info['is_premium'] ?? false)) : ?>
-        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl shadow-md overflow-hidden mb-8">
-            <div class="flex flex-col md:flex-row items-center gap-6 p-6">
-                <div class="flex-1 text-white">
-                    <h2 class="text-2xl font-bold mb-2"><?php esc_html_e('Unlock Premium Features', 'importify-b2b-supplier-sync'); ?></h2>
-                    <p class="mb-4"><?php esc_html_e('Upgrade to the Premium plan to export unlimited products, access advanced features, and grow your business.', 'importify-b2b-supplier-sync'); ?></p>
-                    <a href="https://importify.co.za/pricing/?utm_source=wordpress_plugin&utm_medium=dashboard&utm_campaign=upgrade" target="_blank" class="inline-flex items-center gap-2 bg-white text-indigo-700 hover:bg-gray-100 font-semibold px-5 py-2.5 rounded-lg shadow transition">
-                        <i class="fas fa-gem"></i> <?php esc_html_e('Upgrade to Premium', 'importify-b2b-supplier-sync'); ?>
-                    </a>
+        <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-700 rounded-2xl shadow-xl overflow-hidden mb-8">
+            <div class="flex flex-col lg:flex-row items-stretch">
+                <!-- Left side: Premium features -->
+                <div class="flex-1 p-8 lg:p-10 text-white flex flex-col justify-center">
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-3 tracking-tight">
+                        <?php esc_html_e('Unlock Premium Features', 'importify-b2b-supplier-sync'); ?>
+                    </h2>
+                    <p class="text-indigo-100 text-lg mb-6 max-w-lg">
+                        <?php esc_html_e('Upgrade to Importify Premium today and scale beyond limits.', 'importify-b2b-supplier-sync'); ?>
+                    </p>
+                    <!-- Feature bullet points -->
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center mt-0.5">
+                                <i class="fas fa-check text-xs text-white"></i>
+                            </span>
+                            <span class="text-indigo-50"><?php esc_html_e('Export unlimited products', 'importify-b2b-supplier-sync'); ?></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center mt-0.5">
+                                <i class="fas fa-check text-xs text-white"></i>
+                            </span>
+                            <span class="text-indigo-50"><?php esc_html_e('Export products to Shopify and WooCommerce merchants', 'importify-b2b-supplier-sync'); ?></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center mt-0.5">
+                                <i class="fas fa-check text-xs text-white"></i>
+                            </span>
+                            <span class="text-indigo-50"><?php esc_html_e('Automated product updates with merchants', 'importify-b2b-supplier-sync'); ?></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center mt-0.5">
+                                <i class="fas fa-check text-xs text-white"></i>
+                            </span>
+                            <span class="text-indigo-50"><?php esc_html_e('Export products to B2B Merchants and the Marketplace', 'importify-b2b-supplier-sync'); ?></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center mt-0.5">
+                                <i class="fas fa-check text-xs text-white"></i>
+                            </span>
+                            <span class="text-indigo-50"><?php esc_html_e('Fixed pricing regardless of products exported and managed', 'importify-b2b-supplier-sync'); ?></span>
+                        </li>
+                    </ul>
+                    <!-- Premium Feature List ends above -->
+                    <!-- Left side bottom button -->
+                    <div>
+                        <a href="https://importify.co.za/pricing/?utm_source=wordpress_plugin_for_suppliers&utm_medium=dashboard&utm_campaign=upgrade" 
+                        target="_blank" 
+                        class="inline-flex items-center gap-2 bg-white text-indigo-700 hover:bg-gray-100 font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5">
+                        <i class="fas fa-gem"></i> 
+                        <?php esc_html_e('Upgrade to Premium', 'importify-b2b-supplier-sync'); ?>
+                        </a>
+                        <p class="text-xs text-indigo-200 mt-3"><?php esc_html_e('No hidden fees. Cancel anytime.', 'importify-b2b-supplier-sync'); ?></p>
+                    </div>
+                    <!-- Left side bottom button ends above -->
                 </div>
-                <div class="flex-shrink-0">
-                    <img src="<?php echo esc_url(IMPORTIFY_SUPPLIER_PLUGIN_URL . 'assets/images/GetImportifyPremiumSupplier.jpeg'); ?>"
-                      alt="<?php esc_attr_e('Upgrade to Premium', 'importify-b2b-supplier-sync'); ?>" 
-                      class="w-full max-w-xs rounded-lg shadow-md"
+                <!-- Premium Features Left Side ends above -->
+
+                <!-- Right side: Full-width image -->
+                <div class="lg:w-1/2 relative min-h-[280px] lg:min-h-full">
+                    <img src="<?php echo esc_url(IMPORTIFY_SUPPLIER_PLUGIN_URL . 'assets/images/ImportifyPremiumCTA.jpg'); ?>"
+                    alt="<?php esc_attr_e('Upgrade to Premium', 'importify-b2b-supplier-sync'); ?>" 
+                    class="absolute inset-0 w-full h-full object-cover"
                     >
+                    <!-- Subtle overlay for better text readability if image has light areas -->
+                    <div class="absolute inset-0 bg-gradient-to-r from-indigo-900/20 to-transparent lg:from-indigo-900/40 lg:to-transparent"></div>
                 </div>
+                <!-- Right side: Full-width image ends above -->
             </div>
         </div>
         <?php endif; ?>
