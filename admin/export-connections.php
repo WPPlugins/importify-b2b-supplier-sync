@@ -19,7 +19,7 @@ $api_url = Importify_Supplier_Settings::get('api_url', 'https://importify.co.za/
             <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl p-2 shadow-md">
                 <i class="fas fa-exchange-alt text-white text-xl"></i>
             </div>
-            <h1 class="text-3xl font-bold text-gray-800"><?php esc_html_e('Export & Connections', 'importify-b2b-supplier-sync'); ?></h1>
+            <h1 class="text-3xl font-bold text-gray-800"><?php esc_html_e('Export your products', 'importify-b2b-supplier-sync'); ?></h1>
             <span class="bg-gray-100 text-gray-600 text-xs font-medium px-2.5 py-1 rounded-full">v2.0</span>
         </div>
         
@@ -52,7 +52,7 @@ $api_url = Importify_Supplier_Settings::get('api_url', 'https://importify.co.za/
                             </div>
                             <div>
                                 <h2 class="text-xl font-semibold text-gray-800"><?php esc_html_e('API Product Export', 'importify-b2b-supplier-sync'); ?></h2>
-                                <p class="text-gray-500 text-sm mt-0.5"><?php esc_html_e('Your products are automatically synced via API as JSON. Merchants can import your products in real-time using the API endpoint below.', 'importify-b2b-supplier-sync'); ?></p>
+                                <p class="text-gray-500 text-sm mt-0.5"><?php esc_html_e('Simply share your Supplier ID & API Endpoint with B2B merchants to allow them import products on demand.', 'importify-b2b-supplier-sync'); ?></p>
                             </div>
                         </div>
                     </div>
@@ -78,18 +78,18 @@ $api_url = Importify_Supplier_Settings::get('api_url', 'https://importify.co.za/
                             </div>
                         </div>
 
-                        <!-- Supplier ID & Merchant API Token Card -->
+                        <!-- Importify Credentials Card -->
                         <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-5 border border-indigo-100">
                             <div class="flex items-center mb-3">
                                 <i class="fas fa-key text-indigo-600 text-lg mr-2"></i>
-                                <h3 class="text-md font-semibold text-gray-800"><?php esc_html_e('Supplier ID & Merchant API Token', 'importify-b2b-supplier-sync'); ?></h3>
+                                <h3 class="text-md font-semibold text-gray-800"><?php esc_html_e('Importify Credentials', 'importify-b2b-supplier-sync'); ?></h3>
                             </div>
                             <div class="bg-white rounded-lg p-4 border border-indigo-100 space-y-3">
                                 <div>
                                     <p class="text-xs uppercase tracking-wide text-gray-500 font-semibold"><?php esc_html_e('Important Note', 'importify-b2b-supplier-sync'); ?></p>
                                     <p class="text-sm text-gray-700 flex items-start mt-1">
                                         <i class="fas fa-info-circle text-indigo-500 mr-2 mt-0.5"></i>
-                                        <?php esc_html_e('Please head over to your account page to find your Supplier ID and Merchant API Token.', 'importify-b2b-supplier-sync'); ?>
+                                        <?php esc_html_e('Please head over to your account page to find your Supplier ID and Supplier API Endpoint.', 'importify-b2b-supplier-sync'); ?>
                                         <a href="https://importify.co.za/account/" target="_blank" class="ml-1 text-indigo-600 hover:underline inline-flex items-center">
                                             https://importify.co.za/account/ <i class="fas fa-external-link-alt ml-1 text-xs"></i>
                                         </a>
@@ -98,7 +98,7 @@ $api_url = Importify_Supplier_Settings::get('api_url', 'https://importify.co.za/
                                 <div class="bg-amber-50 border-l-4 border-amber-500 p-3 rounded">
                                     <p class="text-sm text-amber-800 flex items-start">
                                         <i class="fas fa-shield-alt text-amber-600 mr-2 mt-0.5"></i>
-                                        <span><strong class="font-semibold"><?php esc_html_e('Important:', 'importify-b2b-supplier-sync'); ?></strong> <?php esc_html_e('Share both the API Endpoint URL and the Merchant API Token with merchants. They need both to authenticate and import your products along with the Supplier ID.', 'importify-b2b-supplier-sync'); ?></span>
+                                        <span><strong class="font-semibold"><?php esc_html_e('Important:', 'importify-b2b-supplier-sync'); ?></strong> <?php esc_html_e('Share both the Supplier ID and Supplier API Endpoint with merchants. They need both to authenticate and import products automatically.', 'importify-b2b-supplier-sync'); ?></span>
                                     </p>
                                 </div>
                             </div>

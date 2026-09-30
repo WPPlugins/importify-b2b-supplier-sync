@@ -8,6 +8,24 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('importify_format_compact_number')) {
+    function importify_format_compact_number(int $number): string {
+        if ($number < 10000) {
+            return number_format_i18n($number);
+        }
+
+        if ($number < 1000000) {
+            $formatted = number_format($number / 1000, 1);
+            $formatted = rtrim(rtrim($formatted, '0'), '.');
+            return $formatted . 'K';
+        }
+
+        $formatted = number_format($number / 1000000, 1);
+        $formatted = rtrim(rtrim($formatted, '0'), '.');
+        return $formatted . 'M';
+    }
+}
+
 $api_client = new Importify_Supplier_API_Client();
 $supplier_id = Importify_Supplier_Settings::get('supplier_id');
 $stats = array();
@@ -267,7 +285,9 @@ if (!empty($account_api_token)) {
                         </div>
                         <span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded-full">30 min cache</span>
                     </div>
-                    <div class="text-4xl font-extrabold text-gray-800 mb-1"><?php echo esc_html($product_count); ?></div>
+                    <div class="text-4xl font-extrabold text-gray-800 mb-1" title="<?php echo esc_attr(number_format_i18n((int) $product_count)); ?>">
+                        <?php echo esc_html(importify_format_compact_number((int) $product_count)); ?>
+                    </div>
                     <div class="text-gray-500 font-medium"><?php esc_html_e('Active Products', 'importify-b2b-supplier-sync'); ?></div>
                     <div class="mt-4 pt-3 border-t border-gray-100 text-sm text-gray-400 flex items-center gap-1">
                         <i class="fas fa-sync-alt"></i> <?php esc_html_e('Auto-synced from catalog', 'importify-b2b-supplier-sync'); ?>
@@ -363,6 +383,28 @@ if (!empty($account_api_token)) {
                 </div>
             </div>
         </div>
+
+        <!-- Upgrade to Premium Image CTA, shown to non premium users -->
+        <?php if ($account_info && !($account_info['is_premium'] ?? false)) : ?>
+        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl shadow-md overflow-hidden mb-8">
+            <div class="flex flex-col md:flex-row items-center gap-6 p-6">
+                <div class="flex-1 text-white">
+                    <h2 class="text-2xl font-bold mb-2"><?php esc_html_e('Unlock Premium Features', 'importify-b2b-supplier-sync'); ?></h2>
+                    <p class="mb-4"><?php esc_html_e('Upgrade to the Premium plan to export unlimited products, access advanced features, and grow your business.', 'importify-b2b-supplier-sync'); ?></p>
+                    <a href="https://importify.co.za/pricing/?utm_source=wordpress_plugin&utm_medium=dashboard&utm_campaign=upgrade" target="_blank" class="inline-flex items-center gap-2 bg-white text-indigo-700 hover:bg-gray-100 font-semibold px-5 py-2.5 rounded-lg shadow transition">
+                        <i class="fas fa-gem"></i> <?php esc_html_e('Upgrade to Premium', 'importify-b2b-supplier-sync'); ?>
+                    </a>
+                </div>
+                <div class="flex-shrink-0">
+                    <img src="<?php echo esc_url(IMPORTIFY_SUPPLIER_PLUGIN_URL . 'assets/images/GetImportifyPremiumSupplier.jpeg'); ?>"
+                      alt="<?php esc_attr_e('Upgrade to Premium', 'importify-b2b-supplier-sync'); ?>" 
+                      class="w-full max-w-xs rounded-lg shadow-md"
+                    >
+                </div>
+            </div>
+        </div>
+        <?php endif; ?>
+        <!-- Upgrade to Premium Image CTA, shown to non premium users ends above. -->
 
         <!-- Two Column Help & Distribution -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
