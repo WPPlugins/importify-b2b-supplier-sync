@@ -109,6 +109,11 @@ $stats = $taxonomy_manager->get_selected_products_stats();
                     <span class="bg-white/20 px-4 py-2 rounded-full text-xs font-semibold backdrop-blur-sm border border-white/10"><i class="fa-solid fa-check mr-2"></i><?php esc_html_e('Live stock levels', 'importify-b2b-supplier-sync'); ?></span>
                 </div>
             </div>
+
+            <div class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+                <strong><?php esc_html_e('Temporary maintenance notice:', 'importify-b2b-supplier-sync'); ?></strong>
+                <?php esc_html_e('Product Distribution auto-sync is temporarily disabled while the current Lightsail plan is being kept lean for stability. Save your selections for later, but the catalog will not sync automatically until the plan is upgraded.', 'importify-b2b-supplier-sync'); ?>
+            </div>
             
             <form id="taxonomy-selection-form" class="space-y-8">
                 <?php wp_nonce_field('importify_supplier_nonce', 'nonce'); ?>
@@ -188,9 +193,9 @@ $stats = $taxonomy_manager->get_selected_products_stats();
                     
                     <div class="flex items-center gap-4">
                         <span class="spinner hidden"></span>
-                        <button type="submit" id="save-selection-btn" class="inline-flex items-center px-8 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700 hover:shadow-blue-200 transform transition-all active:scale-95">
+                        <button type="submit" id="save-selection-btn" disabled class="inline-flex items-center px-8 py-3 bg-gray-400 text-white font-bold rounded-xl shadow-lg cursor-not-allowed opacity-70" aria-disabled="true" title="<?php esc_attr_e('Product Distribution is temporarily disabled until the Lightsail plan is upgraded.', 'importify-b2b-supplier-sync'); ?>">
                             <i class="fa-solid fa-floppy-disk mr-2"></i>
-                            <?php esc_html_e('Save & Update Catalog', 'importify-b2b-supplier-sync'); ?>
+                            <?php esc_html_e('Sync Disabled Until Upgrade', 'importify-b2b-supplier-sync'); ?>
                         </button>
                     </div>
                 </div>
