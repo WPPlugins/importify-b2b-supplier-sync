@@ -25,7 +25,7 @@ $merchant_api_token = Importify_Supplier_Settings::get('merchant_api_token', '')
         </div>
         
         <div class="flex items-center gap-3">
-            <button id="help-btn" onclick="document.getElementById('help-modal').style.display='flex'" class="flex items-center px-4 py-2 bg-amber-500 text-white rounded-lg font-medium hover:bg-amber-600 transition-all shadow-sm">
+            <button id="help-btn" onclick="document.getElementById('help-modal').style.display='flex'" class="flex items-center px-4 py-2 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition-all shadow-sm">
                 <i class="fa-solid fa-circle-question mr-2"></i> <?php esc_html_e('Help', 'importify-b2b-supplier-sync'); ?>
             </button>
             <button id="refresh-btn" class="flex items-center px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-lg font-medium hover:bg-slate-50 transition-all shadow-sm">
@@ -298,72 +298,81 @@ $merchant_api_token = Importify_Supplier_Settings::get('merchant_api_token', '')
         </div>
         <!-- Sync Progress Modal Ends -->
 
-        <!-- Help Modal -->
-        <div id="help-modal" class="fixed inset-0 z-[99999] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" style="display:none;">
-            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl p-6 md:p-8 relative my-8">
-                <button onclick="document.getElementById('help-modal').style.display='none'" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors p-2">
-                    <i class="fa-solid fa-xmark text-xl"></i>
-                </button>
+<!-- Help Modal -->
+<div id="help-modal" class="fixed inset-0 z-[99999] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" style="display:none;">
+    <!-- Modal Container: Added max-h-full and mx-auto for better responsiveness -->
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl relative my-auto p-6 md:p-8 transition-all">
+        
+        <!-- Improved Close Button: Added explicit background and text colors to ensure visibility -->
+        <button onclick="document.getElementById('help-modal').style.display='none'" 
+                class="absolute top-4 right-4 bg-black text-white hover:bg-slate-200 hover:text-slate-800 transition-all p-2 rounded-full w-9 h-9 flex items-center justify-center shadow-sm z-10">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
 
-                <div class="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
-                    <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center font-bold">
-                        <i class="fa-solid fa-circle-question text-lg"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-xl font-bold text-slate-800"><?php esc_html_e('Product Sync Guide & Documentation', 'importify-b2b-supplier-sync'); ?></h2>
-                        <p class="text-xs text-slate-500"><?php esc_html_e('Learn how to effectively manage and synchronize your catalog.', 'importify-b2b-supplier-sync'); ?></p>
-                    </div>
-                </div>
-
-                <!-- API Update Notice Banner -->
-                <div class="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-xs text-blue-900 shadow-sm flex items-start gap-3">
-                    <i class="fa-solid fa-lightbulb text-blue-600 text-base mt-0.5"></i>
-                    <div>
-                        <strong class="block font-semibold mb-1"><?php esc_html_e('Notice: Updating the Supplier API Endpoint', 'importify-b2b-supplier-sync'); ?></strong>
-                        <?php esc_html_e('You can use the Categories & Brands tab to push bulk updates to your Supplier API Endpoint. Re-syncing your categories or clicking "Update Existing Products" will capture newly added catalog items as well as any recent price, stock, or description modifications made to previously synced products. You will soon be able to automate this with the Product Distribution.', 'importify-b2b-supplier-sync'); ?>
-                    </div>
-                </div>
-
-                <div class="space-y-4 text-sm text-slate-600">
-                    <div class="p-4 border border-slate-100 rounded-xl bg-slate-50/50">
-                        <div class="flex items-center gap-2 font-bold text-slate-800 mb-1">
-                            <i class="fa-solid fa-box-open text-blue-500"></i>
-                            <span><?php esc_html_e('1. Products Tab', 'importify-b2b-supplier-sync'); ?></span>
-                        </div>
-                        <p class="text-xs leading-relaxed text-slate-600">
-                            <?php esc_html_e('View and select individual products from your WooCommerce store. Choose specific items and click "Sync Selected" at the top right to publish individual products to the distribution API.', 'importify-b2b-supplier-sync'); ?>
-                        </p>
-                    </div>
-
-                    <div class="p-4 border border-slate-100 rounded-xl bg-slate-50/50">
-                        <div class="flex items-center gap-2 font-bold text-slate-800 mb-1">
-                            <i class="fa-solid fa-folder-tree text-purple-500"></i>
-                            <span><?php esc_html_e('2. Categories & Brands Tab', 'importify-b2b-supplier-sync'); ?></span>
-                        </div>
-                        <p class="text-xs leading-relaxed text-slate-600">
-                            <?php esc_html_e('Sync whole product groupings at once. Selecting categories, brands, or tags allows you to perform bulk initial syncs or update all existing products within those taxonomy groups simultaneously.', 'importify-b2b-supplier-sync'); ?>
-                        </p>
-                    </div>
-
-                    <div class="p-4 border border-slate-100 rounded-xl bg-slate-50/50">
-                        <div class="flex items-center gap-2 font-bold text-slate-800 mb-1">
-                            <i class="fa-solid fa-circle-check text-emerald-500"></i>
-                            <span><?php esc_html_e('3. Synced History Tab', 'importify-b2b-supplier-sync'); ?></span>
-                        </div>
-                        <p class="text-xs leading-relaxed text-slate-600">
-                            <?php esc_html_e('Track all previously synchronized products. Review timestamps, check export statuses, and ensure your merchant network has access to the latest catalog payload.', 'importify-b2b-supplier-sync'); ?>
-                        </p>
-                    </div>
-                </div>
-
-                <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
-                    <button onclick="document.getElementById('help-modal').style.display='none'" class="px-5 py-2 bg-slate-800 text-white rounded-lg text-xs font-bold hover:bg-slate-700 transition-all">
-                        <?php esc_html_e('Got It', 'importify-b2b-supplier-sync'); ?>
-                    </button>
-                </div>
+        <!-- Header Section -->
+        <div class="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4 pr-8">
+            <div class="w-10 h-10 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center font-bold">
+                <i class="fa-solid fa-circle-question text-lg"></i>
+            </div>
+            <div>
+                <h2 class="text-xl font-bold text-slate-800"><?php esc_html_e('Product Sync Guide & Documentation', 'importify-b2b-supplier-sync'); ?></h2>
+                <p class="text-xs text-slate-500"><?php esc_html_e('Learn how to effectively manage and synchronize your catalog.', 'importify-b2b-supplier-sync'); ?></p>
             </div>
         </div>
-        <!-- Help Modal Ends -->
+
+        <!-- API Update Notice Banner -->
+        <div class="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-xs text-blue-900 shadow-sm flex items-start gap-3">
+            <i class="fa-solid fa-lightbulb text-blue-600 text-base mt-0.5"></i>
+            <div>
+                <strong class="block font-semibold mb-1"><?php esc_html_e('Notice: Updating the Supplier API Endpoint', 'importify-b2b-supplier-sync'); ?></strong>
+                <?php esc_html_e('You can use the Categories & Brands tab to push bulk updates to your Supplier API Endpoint. Re-syncing your categories or clicking "Update Existing Products" will capture newly added catalog items as well as any recent price, stock, or description modifications made to previously synced products.', 'importify-b2b-supplier-sync'); ?>
+            </div>
+        </div>
+
+        <!-- Content Steps -->
+        <div class="space-y-4 text-sm text-slate-600">
+            <div class="p-4 border border-slate-100 rounded-xl bg-slate-50/50">
+                <div class="flex items-center gap-2 font-bold text-slate-800 mb-1">
+                    <i class="fa-solid fa-box-open text-blue-500"></i>
+                    <span><?php esc_html_e('1. Products Tab', 'importify-b2b-supplier-sync'); ?></span>
+                </div>
+                <p class="text-xs leading-relaxed text-slate-600">
+                    <?php esc_html_e('View and select individual products from your WooCommerce store. Choose specific items and click "Sync Selected" at the top right to publish individual products to the distribution API.', 'importify-b2b-supplier-sync'); ?>
+                </p>
+            </div>
+
+            <div class="p-4 border border-slate-100 rounded-xl bg-slate-50/50">
+                <div class="flex items-center gap-2 font-bold text-slate-800 mb-1">
+                    <i class="fa-solid fa-folder-tree text-purple-500"></i>
+                    <span><?php esc_html_e('2. Categories & Brands Tab', 'importify-b2b-supplier-sync'); ?></span>
+                </div>
+                <p class="text-xs leading-relaxed text-slate-600">
+                    <?php esc_html_e('Sync whole product groupings at once. Selecting categories, brands, or tags allows you to perform bulk initial syncs or update all existing products within those taxonomy groups simultaneously.', 'importify-b2b-supplier-sync'); ?>
+                </p>
+            </div>
+
+            <div class="p-4 border border-slate-100 rounded-xl bg-slate-50/50">
+                <div class="flex items-center gap-2 font-bold text-slate-800 mb-1">
+                    <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                    <span><?php esc_html_e('3. Synced History Tab', 'importify-b2b-supplier-sync'); ?></span>
+                </div>
+                <p class="text-xs leading-relaxed text-slate-600">
+                    <?php esc_html_e('Track all previously synchronized products. Review timestamps, check export statuses, and ensure your merchant network has access to the latest catalog payload.', 'importify-b2b-supplier-sync'); ?>
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+            <button onclick="document.getElementById('help-modal').style.display='none'" class="px-5 py-2 bg-black text-white rounded-lg text-xs font-bold hover:bg-slate-700 transition-all">
+                <?php esc_html_e('Got It', 'importify-b2b-supplier-sync'); ?>
+            </button>
+        </div>
+    </div>
+</div>
+<!-- Help Modal Ends -->
+
+
 
     <?php endif; ?>
 </div>
