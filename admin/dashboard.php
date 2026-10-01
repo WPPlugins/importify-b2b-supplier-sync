@@ -515,6 +515,17 @@ if (!empty($account_api_token)) {
                 <a href="https://importify.co.za/account/?utm_source=wordpress_plugin&utm_medium=dashboard&utm_campaign=help_support" target="_blank" class="text-indigo-600 hover:underline font-medium"><?php esc_html_e('account page', 'importify-b2b-supplier-sync'); ?></a>.
             </p>
         </div>
+
+    <!-- Full Width Image -->
+    <div class="mt-8">
+        <a href="https://importify.co.za/helpcenter" target="_blank" rel="noopener noreferrer" class="block">
+        <img src="https://content.importify.co.za/importifycustomfiles/images/227e54cb0134c6ead70a0997fd/20261001_152323_Contact_Importify-100kb.jpeg" 
+        alt="<?php esc_attr_e('Importify Help Center', 'importify-b2b-supplier-sync'); ?>" 
+        class="w-full h-auto rounded-xl shadow-md hover:opacity-95 transition-opacity"
+        >
+        </a>
+    </div>
+    <!-- Full Width Image -->
         
     <?php endif; ?>
 </div>
