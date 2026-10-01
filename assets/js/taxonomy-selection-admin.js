@@ -17,38 +17,45 @@ jQuery(document).ready(function($) {
         $spinner.show();
         $button.prop('disabled', true);
 
-        const taxonomyTypes = ['categories', 'tags', 'brands'];
-        let completed = 0;
-
-        taxonomyTypes.forEach(function(type) {
-            const selectedTerms = $('input[name="' + type + '[]"]:checked').map(function() {
+        const selection = {};
+        ['categories', 'tags', 'brands'].forEach(function(type) {
+            selection[type] = $('input[name="' + type + '[]"]:checked').map(function() {
                 return $(this).val();
             }).get();
+        });
 
-            $.ajax({
-                url: ajaxurl,
-                type: 'POST',
-                data: {
-                    action: 'importify_save_taxonomy_selection',
-                    nonce: $('input[name="nonce"]').val(),
-                    type: type,
-                    terms: selectedTerms
-                },
-                success: function() {
-                    completed++;
-                    if (completed === taxonomyTypes.length) {
-                        $spinner.hide();
-                        $button.prop('disabled', false);
-                        alert('Selection saved successfully!');
-                        location.reload();
-                    }
-                },
-                error: function() {
-                    alert('Error saving selection');
-                    $spinner.hide();
-                    $button.prop('disabled', false);
+        $.ajax({
+            url: ajaxurl,
+            type: 'POST',
+            data: {
+                action: 'importify_save_taxonomy_selection',
+                nonce: $('input[name="nonce"]').val(),
+                selection: JSON.stringify(selection)
+            },
+            success: function(response) {
+                $spinner.hide();
+                $button.prop('disabled', false);
+
+                if (!response || !response.success) {
+                    alert('Selection could not be saved.');
+                    return;
                 }
-            });
+
+                const result = response.data || {};
+                if (result.sync_queued) {
+                    alert('Selection saved and product sync queued.');
+                } else if (result.sync_error) {
+                    alert('Selection saved, but the immediate sync was not queued: ' + result.sync_error);
+                } else {
+                    alert('Selection saved. The products will sync on the next scheduled run.');
+                }
+                location.reload();
+            },
+            error: function() {
+                alert('Error saving selection');
+                $spinner.hide();
+                $button.prop('disabled', false);
+            }
         });
     });
 });

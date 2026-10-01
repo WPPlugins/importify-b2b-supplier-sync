@@ -355,22 +355,70 @@ class Importify_Supplier_Taxonomy_Manager {
             wp_send_json_error('Permission denied');
         }
         
-        $taxonomy_type = isset($_POST['type']) ? sanitize_text_field($_POST['type']) : '';
-        $selected_terms = isset($_POST['terms']) ? array_map('intval', $_POST['terms']) : array();
-        
-        if (!$taxonomy_type) {
-            wp_send_json_error('Taxonomy type required');
+        $selection_json = isset($_POST['selection']) ? json_decode(wp_unslash($_POST['selection']), true) : null;
+        if (is_array($selection_json)) {
+            foreach (array('categories', 'tags', 'brands') as $taxonomy_type) {
+                $selected_terms = isset($selection_json[$taxonomy_type]) && is_array($selection_json[$taxonomy_type])
+                    ? array_map('absint', $selection_json[$taxonomy_type])
+                    : array();
+                $this->save_taxonomy_selection($taxonomy_type, $selected_terms);
+            }
+        } else {
+            $taxonomy_type = isset($_POST['type']) ? sanitize_text_field($_POST['type']) : '';
+            $selected_terms = isset($_POST['terms']) && is_array($_POST['terms'])
+                ? array_map('absint', $_POST['terms'])
+                : array();
+
+            if (!in_array($taxonomy_type, array('categories', 'tags', 'brands'), true)) {
+                wp_send_json_error('Invalid taxonomy type');
+            }
+
+            $this->save_taxonomy_selection($taxonomy_type, $selected_terms);
         }
-        
-        $this->save_taxonomy_selection($taxonomy_type, $selected_terms);
+
+        $backend_result = $this->sync_taxonomy_selection_to_backend();
         
         // Get updated stats
         $stats = $this->get_selected_products_stats();
         
         wp_send_json_success(array(
             'message' => __('Selection saved successfully', 'importify-b2b-supplier-sync'),
-            'stats' => $stats
+            'stats' => $stats,
+            'sync_queued' => !empty($backend_result['task_triggered']),
+            'sync_error' => $backend_result['error'] ?? '',
         ));
+    }
+
+    /**
+     * Persist the local selection in Django and trigger an immediate WooCommerce sync.
+     */
+    private function sync_taxonomy_selection_to_backend() {
+        $supplier_id = Importify_Supplier_Settings::get('supplier_id');
+        if (!$supplier_id) {
+            return array('success' => false, 'error' => __('Supplier ID is missing.', 'importify-b2b-supplier-sync'));
+        }
+
+        $selection = $this->get_taxonomy_selection();
+        $api_client = new Importify_Supplier_API_Client();
+        $response = $api_client->save_product_selection($supplier_id, array(
+            'selected_categories' => array_values($selection['categories']),
+            'selected_tags' => array_values($selection['tags']),
+            'selected_brands' => array_values($selection['brands']),
+        ));
+
+        if (empty($response['success'])) {
+            return array(
+                'success' => false,
+                'error' => $response['error'] ?? __('Could not queue the product sync.', 'importify-b2b-supplier-sync'),
+            );
+        }
+
+        $body = $response['data'] ?? array();
+        return array(
+            'success' => true,
+            'task_triggered' => !empty($body['task_triggered']),
+            'error' => '',
+        );
     }
     
     /**

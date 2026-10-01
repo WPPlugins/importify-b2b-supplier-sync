@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Importify B2B Supplier Sync
  * Description: Sync and export unlimited products directly to B2B Merchants on WooCommerce and Shopify in real-time.
- * Version: 2.0.11
+ * Version: 2.0.12
  * Author: Importify
  * Author URI: https://importify.co.za
  * License: GPL v2 or later

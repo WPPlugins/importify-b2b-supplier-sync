@@ -218,19 +218,29 @@ class Importify_Supplier_REST_API {
         }
         
         if (!empty($brand_ids)) {
-            // Check for common brand taxonomies
-            $brand_taxonomies = array('product_brand', 'pa_brand', 'pwb-brand');
-            foreach ($brand_taxonomies as $brand_tax) {
-                if (taxonomy_exists($brand_tax)) {
-                    $brand_ids_array = array_map('intval', explode(',', $brand_ids));
-                    $tax_query[] = array(
-                        'taxonomy' => $brand_tax,
-                        'field' => 'term_id',
-                        'terms' => $brand_ids_array,
-                    );
-                    $has_tax_filter = true;
+            $brand_taxonomies = get_object_taxonomies('product', 'objects');
+            $brand_taxonomy = null;
+            foreach ($brand_taxonomies as $tax_obj) {
+                if (stripos($tax_obj->name, 'brand') !== false || stripos($tax_obj->label, 'brand') !== false) {
+                    $brand_taxonomy = $tax_obj->name;
                     break;
                 }
+            }
+
+            if ($brand_taxonomy) {
+                $brand_ids_array = array_map('intval', explode(',', $brand_ids));
+                $tax_query[] = array(
+                    'taxonomy' => $brand_taxonomy,
+                    'field' => 'term_id',
+                    'terms' => $brand_ids_array,
+                );
+                $has_tax_filter = true;
+            } else {
+                return new WP_Error(
+                    'brand_taxonomy_not_found',
+                    __('The selected brand taxonomy is no longer registered.', 'importify-b2b-supplier-sync'),
+                    array('status' => 400)
+                );
             }
         }
         

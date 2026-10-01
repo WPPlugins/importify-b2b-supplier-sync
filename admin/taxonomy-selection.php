@@ -1,6 +1,6 @@
 <?php
 /**
- * Supplier Taxonomy Selection Page - Modernized UI
+ * Supplier Taxonomy Selection Page - Modernized UI 
  */
 
 if (!defined('ABSPATH')) {

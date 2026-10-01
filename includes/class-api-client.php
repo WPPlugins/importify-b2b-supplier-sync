@@ -496,6 +496,13 @@ class Importify_Supplier_API_Client {
         
         return $this->request("v2/supplier/{$supplier_id}/marketplace/", 'PATCH', $settings);
     }
+
+    /**
+     * Save product distribution selections and queue a sync.
+     */
+    public function save_product_selection($supplier_id, $selection) {
+        return $this->request("v2/public/supplier/{$supplier_id}/product-selection/", 'POST', $selection);
+    }
     
     /**
      * Validate Account API Token with Importify Server
