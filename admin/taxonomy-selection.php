@@ -20,10 +20,10 @@ $stats = $taxonomy_manager->get_selected_products_stats();
         <div class="mb-8 border-b border-gray-200 pb-6">
             <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">
                 <i class="fa-solid fa-layer-group text-blue-600 mr-2"></i>
-                <?php esc_html_e('Product Selection', 'importify-b2b-supplier-sync'); ?>
+                <?php esc_html_e('Product Distribution', 'importify-b2b-supplier-sync'); ?>
             </h1>
             <p class="mt-2 text-lg text-gray-600">
-                <?php esc_html_e('Curate your catalog by selecting specific categories, tags, and brands to sync with your merchants.', 'importify-b2b-supplier-sync'); ?>
+                <?php esc_html_e('Curate your catalog by selecting specific categories, tags, and brands to distribute with your merchants in real time..', 'importify-b2b-supplier-sync'); ?>
             </p>
         </div>
 
@@ -110,9 +110,12 @@ $stats = $taxonomy_manager->get_selected_products_stats();
                 </div>
             </div>
 
-            <div class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-                <strong><?php esc_html_e('Temporary maintenance notice:', 'importify-b2b-supplier-sync'); ?></strong>
-                <?php esc_html_e('Product Distribution auto-sync is temporarily disabled while the current Lightsail plan is being kept lean for stability. Save your selections for later, but the catalog will not sync automatically until the plan is upgraded.', 'importify-b2b-supplier-sync'); ?>
+            <div class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 shadow-sm flex items-start gap-3">
+                <i class="fa-solid fa-triangle-exclamation text-amber-600 text-lg mt-0.5"></i>
+                <div>
+                <strong><?php esc_html_e('Automated Distribution Notice:', 'importify-b2b-supplier-sync'); ?></strong>
+                <?php esc_html_e('Automated real-time sync is temporarily paused as we perform infrastructure and capacity upgrades to support high-volume catalog processing. You can still save and adjust your product selections now—all catalog updates will automatically queue and sync once capacity scaling is complete.', 'importify-b2b-supplier-sync'); ?>
+                </div>
             </div>
             
             <form id="taxonomy-selection-form" class="space-y-8">
